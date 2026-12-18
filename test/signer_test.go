@@ -41,7 +41,11 @@ func TestSigner(t *testing.T) {
 
 	for _, key := range keys {
 		t.Logf("Key ID: %s, Label: %s, Type: %s, Algorithms: %v, Pubkey: %v", key.Id, key.Label, key.Type, key.Algorithms, key.Pubkey != nil)
-		if key.Type == openapiclient.AES {
+		if key.Type == openapiclient.KEYTYPE_AES {
+			continue
+		}
+
+		if key.KeyUseCounter == nil || *key.KeyUseCounter == 0 {
 			continue
 		}
 

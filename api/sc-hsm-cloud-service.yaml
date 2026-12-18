@@ -297,10 +297,22 @@ components:
     KeyAlgorithm:
       type: string
       enum: [
+      CBC_ENC, CBC_DEC, CMAC,
+      RSA_RAW, RSA_DECRYPT_RAW, RSA_DECRYPT_V15, RSA_DECRYPT_OAEP,
+      RSA_PKCS1, RSA_V15_SHA1, RSA_V15_SHA224, RSA_V15_SHA256, RSA_V15_SHA384, RSA_V15_SHA512,
+      RSA_PSS, RSA_PSS_SHA1, RSA_PSS_SHA224, RSA_PSS_SHA256, RSA_PSS_SHA384, RSA_PSS_SHA512,
+      ECDSA, ECDSA_SHA1, ECDSA_SHA224, ECDSA_SHA256, ECDSA_SHA384, ECDSA_SHA512,
+      ECDH, ECDH_AUTPUK, ECDH_XKEK,
+      WRAP, UNWRAP, REPLACE,
+      DERIVE_EC, DERIVE_SP800_56C,
+      SIGN_DEFAULT
+      ]
+    SignatureAlgorithm:
+      type: string
+      enum: [
       RSA_PKCS1,
       RSA_PSS,
-      ECDSA,
-      DEFAULT_SIGN]
+      ECDSA]
     Key:
       type: object
       properties:
@@ -390,7 +402,7 @@ components:
         hash:
           type: string
         algo:
-          $ref: "#/components/schemas/KeyAlgorithm"
+          $ref: "#/components/schemas/SignatureAlgorithm"
       required:
         - hash
         - algo

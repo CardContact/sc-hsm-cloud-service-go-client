@@ -100,6 +100,7 @@ Class | Method | HTTP request | Description
  - [KeyDomain](docs/KeyDomain.md)
  - [KeyDomainStatus](docs/KeyDomainStatus.md)
  - [KeyType](docs/KeyType.md)
+ - [SignatureAlgorithm](docs/SignatureAlgorithm.md)
  - [SignatureInput](docs/SignatureInput.md)
  - [SignatureResult](docs/SignatureResult.md)
 

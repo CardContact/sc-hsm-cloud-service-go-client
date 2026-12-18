@@ -22,7 +22,7 @@ var _ MappedNullable = &SignatureInput{}
 // SignatureInput struct for SignatureInput
 type SignatureInput struct {
 	Hash string `json:"hash"`
-	Algo KeyAlgorithm `json:"algo"`
+	Algo SignatureAlgorithm `json:"algo"`
 }
 
 type _SignatureInput SignatureInput
@@ -31,7 +31,7 @@ type _SignatureInput SignatureInput
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSignatureInput(hash string, algo KeyAlgorithm) *SignatureInput {
+func NewSignatureInput(hash string, algo SignatureAlgorithm) *SignatureInput {
 	this := SignatureInput{}
 	this.Hash = hash
 	this.Algo = algo
@@ -71,9 +71,9 @@ func (o *SignatureInput) SetHash(v string) {
 }
 
 // GetAlgo returns the Algo field value
-func (o *SignatureInput) GetAlgo() KeyAlgorithm {
+func (o *SignatureInput) GetAlgo() SignatureAlgorithm {
 	if o == nil {
-		var ret KeyAlgorithm
+		var ret SignatureAlgorithm
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *SignatureInput) GetAlgo() KeyAlgorithm {
 
 // GetAlgoOk returns a tuple with the Algo field value
 // and a boolean to check if the value has been set.
-func (o *SignatureInput) GetAlgoOk() (*KeyAlgorithm, bool) {
+func (o *SignatureInput) GetAlgoOk() (*SignatureAlgorithm, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *SignatureInput) GetAlgoOk() (*KeyAlgorithm, bool) {
 }
 
 // SetAlgo sets field value
-func (o *SignatureInput) SetAlgo(v KeyAlgorithm) {
+func (o *SignatureInput) SetAlgo(v SignatureAlgorithm) {
 	o.Algo = v
 }
 

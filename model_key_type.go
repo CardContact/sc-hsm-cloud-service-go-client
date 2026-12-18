@@ -20,9 +20,9 @@ type KeyType string
 
 // List of KeyType
 const (
-	RSA KeyType = "RSA"
-	EC KeyType = "EC"
-	AES KeyType = "AES"
+	KEYTYPE_RSA KeyType = "RSA"
+	KEYTYPE_EC KeyType = "EC"
+	KEYTYPE_AES KeyType = "AES"
 )
 
 // All allowed values of KeyType enum

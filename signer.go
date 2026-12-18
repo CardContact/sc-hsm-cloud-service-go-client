@@ -68,15 +68,15 @@ func (s *Signer) Sign(_ io.Reader, digest []byte, opts crypto.SignerOpts) ([]byt
 	ctx, cancel := defaultContext()
 	defer cancel()
 
-	var algo KeyAlgorithm
+	var algo SignatureAlgorithm
 	if _, ok := s.publicKey.(*rsa.PublicKey); ok {
 		if _, ok := opts.(*rsa.PSSOptions); ok {
-			algo = RSA_PSS
+			algo = SIGNATUREALGORITHM_RSA_PSS
 		} else {
-			algo = RSA_PKCS1
+			algo = SIGNATUREALGORITHM_RSA_PKCS1
 		}
 	} else {
-		algo = ECDSA
+		algo = SIGNATUREALGORITHM_ECDSA
 	}
 
 	hash := hex.EncodeToString(digest)

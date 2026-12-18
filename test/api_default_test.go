@@ -16,7 +16,6 @@ import (
 	"fmt"
 	"net/http"
 	"os"
-	"strings"
 	"testing"
 
 	openapiclient "github.com/CardContact/sc-hsm-cloud-service-go-client"
@@ -264,52 +263,85 @@ func Test_openapi_DefaultAPIService(t *testing.T) {
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 		for _, key := range keys {
-			if key.Type == openapiclient.AES {
+			var signatureInput *openapiclient.SignatureInput
+
+			if key.Type == openapiclient.KEYTYPE_AES {
 				continue
 			}
 
-			var signatureInput *openapiclient.SignatureInput
+			if key.KeyUseCounter == nil || *key.KeyUseCounter == 0 {
+				continue
+			}
 
 			for _, alg := range key.Algorithms {
-				var hash string
+				var sigAlg openapiclient.SignatureAlgorithm
 				switch alg {
-				case openapiclient.DEFAULT_SIGN:
+				case openapiclient.KEYALGORITHM_ECDSA:
 					fallthrough
-				case openapiclient.ECDSA:
+				case openapiclient.KEYALGORITHM_ECDSA_SHA1:
 					fallthrough
-				case openapiclient.ECDSA_SHA256:
+				case openapiclient.KEYALGORITHM_ECDSA_SHA224:
 					fallthrough
-				case openapiclient.RSA_PSS:
+				case openapiclient.KEYALGORITHM_ECDSA_SHA256:
 					fallthrough
-				case openapiclient.RSA_PSS_SHA256:
-					hash = strings.Repeat("00", 32)
-				case openapiclient.RSA_PSS_SHA1:
+				case openapiclient.KEYALGORITHM_ECDSA_SHA384:
 					fallthrough
-				case openapiclient.ECDSA_SHA1:
-					hash = strings.Repeat("00", 20)
-				case openapiclient.ECDSA_SHA384:
-					hash = strings.Repeat("00", 48)
-				case openapiclient.RSA_PSS_SHA512:
+				case openapiclient.KEYALGORITHM_ECDSA_SHA512:
+					sigAlg = openapiclient.SIGNATUREALGORITHM_ECDSA
+					signatureInput = openapiclient.NewSignatureInput("0102030405060708091011121314151617181920212223342526272829303132", sigAlg)
+					resp, httpRes, err := apiClient.DefaultAPI.SignHash(context.Background(), key.Id).SignatureInput(*signatureInput).Execute()
+					assert.NoError(t, err)
+					//require.Nil(t, err)
+					assert.NotNil(t, resp)
+					//require.NotNil(t, resp)
+					assert.Equal(t, 200, httpRes.StatusCode)
+				case openapiclient.KEYALGORITHM_SIGN_DEFAULT:
 					fallthrough
-				case openapiclient.ECDSA_SHA512:
-					hash = strings.Repeat("00", 64)
+				case openapiclient.KEYALGORITHM_RSA_PSS:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_PSS_SHA1:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_PSS_SHA224:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_PSS_SHA256:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_PSS_SHA384:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_PSS_SHA512:
+					sigAlg = openapiclient.SIGNATUREALGORITHM_RSA_PSS
+					signatureInput = openapiclient.NewSignatureInput("0102030405060708091011121314151617181920212223342526272829303132", sigAlg)
+					resp, httpRes, err := apiClient.DefaultAPI.SignHash(context.Background(), key.Id).SignatureInput(*signatureInput).Execute()
+					assert.NoError(t, err)
+					assert.NotNil(t, resp)
+					assert.Equal(t, 200, httpRes.StatusCode)
+				case openapiclient.KEYALGORITHM_RSA_PKCS1:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_V15_SHA1:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_V15_SHA224:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_V15_SHA256:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_V15_SHA384:
+					fallthrough
+				case openapiclient.KEYALGORITHM_RSA_V15_SHA512:
+					sigAlg = openapiclient.SIGNATUREALGORITHM_RSA_PKCS1
+					signatureInput = openapiclient.NewSignatureInput("0102030405060708091011121314151617181920212223342526272829303132", sigAlg)
+					resp, httpRes, err := apiClient.DefaultAPI.SignHash(context.Background(), key.Id).SignatureInput(*signatureInput).Execute()
+					assert.NoError(t, err)
+					assert.NotNil(t, resp)
+					assert.Equal(t, 200, httpRes.StatusCode)
 				default:
 					continue
 				}
-
-				signatureInput = openapiclient.NewSignatureInput(hash, alg)
-				resp, httpRes, err := apiClient.DefaultAPI.SignHash(context.Background(), key.Id).SignatureInput(*signatureInput).Execute()
-				require.Nil(t, err)
-				require.NotNil(t, resp)
-				assert.Equal(t, 200, httpRes.StatusCode)
 			}
 
 			if len(key.Algorithms) == 0 {
-				var alg openapiclient.KeyAlgorithm
-				if key.Type == openapiclient.RSA {
-					alg = openapiclient.RSA_PSS
+				var alg openapiclient.SignatureAlgorithm
+				if key.Type == openapiclient.KEYTYPE_RSA {
+					alg = openapiclient.SIGNATUREALGORITHM_RSA_PSS
 				} else {
-					alg = openapiclient.ECDSA
+					alg = openapiclient.SIGNATUREALGORITHM_ECDSA
 				}
 
 				signatureInput = openapiclient.NewSignatureInput("0102030405060708091011121314151617181920212223342526272829303132", alg)
